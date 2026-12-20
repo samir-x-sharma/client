@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — SDM Analytics LLC &amp; Curve Dynamics (SDM-FAQ-2026-16)</title>
+<style>
+  :root {
+    --bg-primary: #060d18;
+    --bg-secondary: #0b1628;
+    --bg-card: #0f1e36;
+    --bg-elevated: #142744;
+    --border-subtle: #1e3557;
+    --border-gold: rgba(212, 175, 55, 0.38);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --gold: #d4af37;
+    --gold-light: #f3d06b;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --rose: #fb7185;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6, 13, 24, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.9rem 2rem;
+  }
+  .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+  .brand-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .brand-sub {
+    font-size: 0.72rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: block;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a.active-link {
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 3.75rem 0 2.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    background: radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.08), transparent 45%),
+                radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.07), transparent 45%);
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .doc-pill {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--border-gold);
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+  }
+  .pdf-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--bg-card);
+    color: var(--gold-light);
+    border: 1px solid var(--border-gold);
+    text-decoration: none;
+    padding: 0.4rem 0.85rem;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .pdf-download-btn:hover {
+    background: var(--gold);
+    color: #060d18;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    line-height: 1.18;
+    font-weight: 700;
+    margin-bottom: 0.9rem;
+    color: #ffffff;
+  }
+  h1 span { color: var(--gold); }
+  .hero-lead {
+    font-size: 1.03rem;
+    color: var(--text-secondary);
+    max-width: 820px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Interactive Search & Filter Controls */
+  .controls-bar {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .controls-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filter-btn {
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 0.46rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+  .filter-btn.active {
+    background: var(--gold);
+    color: #060d18;
+    border-color: var(--gold);
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 360px;
+  }
+  .search-input {
+    width: 100%;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 0.52rem 2.1rem 0.52rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .clear-search {
+    position: absolute;
+    right: 0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    display: none;
+    padding: 0.15rem 0.35rem;
+  }
+  .clear-search:hover { color: var(--gold-light); }
+
+  .controls-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(30, 53, 87, 0.7);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .match-status strong {
+    color: var(--cyan);
+    font-family: ui-monospace, monospace;
+  }
+  .expand-actions {
+    display: flex;
+    gap: 0.85rem;
+  }
+  .text-action-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.79rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .text-action-btn:hover { color: var(--gold-light); }
+
+  /* FAQ Sections & Accordion */
+  main {
+    padding: 2.75rem 0 4rem;
+  }
+  .cat-group {
+    margin-bottom: 2.5rem;
+  }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .cat-num {
+    font-family: ui-monospace, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid var(--border-gold);
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+  }
+  .cat-header h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    color: #ffffff;
+  }
+
+  details.faq-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    margin-bottom: 0.8rem;
+    transition: border-color 0.2s;
+  }
+  details.faq-item[open] {
+    border-color: var(--border-gold);
+  }
+  summary.faq-q {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.05rem 1.3rem;
+    font-weight: 600;
+    font-size: 0.97rem;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  summary.faq-q::-webkit-details-marker { display: none; }
+  .q-left {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .q-tag {
+    font-family: ui-monospace, monospace;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .topic-pill {
+    font-family: ui-monospace, monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.14rem 0.48rem;
+    border-radius: 4px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    color: var(--cyan);
+  }
+  .chev {
+    font-family: ui-monospace, monospace;
+    color: var(--cyan);
+    font-size: 1.15rem;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  details[open] .chev {
+    transform: rotate(45deg);
+    color: var(--gold-light);
+  }
+  .faq-a {
+    padding: 0.95rem 1.3rem 1.2rem 1.3rem;
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    border-top: 1px solid rgba(30, 53, 87, 0.6);
+  }
+  .faq-a p { margin-bottom: 0.72rem; }
+  .faq-a p:last-child { margin-bottom: 0; }
+  .faq-a ul {
+    margin: 0.4rem 0 0.72rem 1.35rem;
+  }
+  .faq-a li {
+    margin-bottom: 0.42rem;
+  }
+  .faq-a strong { color: var(--text-primary); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85em;
+    color: var(--cyan);
+    background: var(--bg-secondary);
+    padding: 0.12rem 0.38rem;
+    border-radius: 3px;
+  }
+  .formula-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--cyan);
+    padding: 0.72rem 1rem;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.84rem;
+    color: var(--text-primary);
+    margin: 0.65rem 0;
+  }
+
+  .tier-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.6rem;
+    font-size: 0.86rem;
+  }
+  .tier-table th {
+    background: var(--bg-elevated);
+    color: var(--gold-light);
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .tier-table td {
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+
+  .no-results {
+    display: none;
+    text-align: center;
+    padding: 2.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-secondary);
+  }
+  .reset-btn {
+    margin-top: 0.85rem;
+    background: var(--gold);
+    color: #060d18;
+    border: none;
+    padding: 0.5rem 1.1rem;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+  }
+
+  /* Footer */
+  footer {
+    padding: 2.75rem 0;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+  .disclaimer {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin-bottom: 1.35rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="7" fill="#0f1e36" stroke="#d4af37" stroke-width="1.5"/>
+        <path d="M7 25 C12 24, 15 14, 20 13 C24 12, 26 9, 29 8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M7 21 C13 21, 17 19, 22 17 C25 16, 27 15, 29 14" stroke="#d4af37" stroke-width="1.8" stroke-dasharray="2.5 2.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="brand-title">SDM ANALYTICS LLC</span>
+        <span class="brand-sub">Curve Dynamics &bull; Quantitative Rates Research</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="brief.html">Weekly Brief</a>
+      <a href="tutorials/SDM-QR-2026-12_Math_Derivations_Tutorial.html">Math Tutorial</a>
+      <a href="strategy/SDM-SP-2026-14_Positioning_Blueprint.html">Positioning Blueprint</a>
+      <a href="faq.html" class="active-link">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div class="doc-pill">DOCUMENT ID: SDM-FAQ-2026-16 &bull; INTERACTIVE RESEARCH &amp; SUBSCRIPTION GUIDE</div>
+      <a href="reports/SDM-FAQ-2026-16.pdf" class="pdf-download-btn">Download Printable PDF (SDM-FAQ-2026-16) &darr;</a>
+    </div>
+    <h1>Frequently Asked Questions: <span>SDM Analytics</span> &amp; <em>Curve Dynamics</em></h1>
+    <p class="hero-lead">
+      Filter questions by <strong>Methodology</strong>, <strong>Risk &amp; Returns</strong>, or <strong>Subscriptions</strong>—or search any keyword across our Ornstein-Uhlenbeck (<code>OU</code>) yield curve models, regime gates, and membership tiers.
+    </p>
+
+    <div class="controls-bar">
+      <div class="controls-top-row">
+        <div class="filter-pills" role="tablist" aria-label="Filter FAQ by topic">
+          <button class="filter-btn active" data-filter="all">All Questions (14)</button>
+          <button class="filter-btn" data-filter="methodology">Methodology (5)</button>
+          <button class="filter-btn" data-filter="risk-returns">Risk &amp; Returns (4)</button>
+          <button class="filter-btn" data-filter="subscriptions">Subscriptions &amp; Model (5)</button>
+        </div>
+        <div class="search-wrap">
+          <input type="text" id="faqSearch" class="search-input" placeholder="Search Z-score, half-life, FOMC, pricing..." aria-label="Search FAQ">
+          <button type="button" id="clearSearch" class="clear-search" title="Clear search">&times;</button>
+        </div>
+      </div>
+      <div class="controls-meta-row">
+        <div class="match-status">Showing <strong id="visibleCount">14</strong> of 14 questions</div>
+        <div class="expand-actions">
+          <button type="button" id="expandAllBtn" class="text-action-btn">Expand All</button>
+          <button type="button" id="collapseAllBtn" class="text-action-btn">Collapse All</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <!-- CATEGORY 1: METHODOLOGY -->
+    <div class="cat-group" data-group="methodology">
+      <div class="cat-header">
+        <span class="cat-num">01</span>
+        <h2>Quantitative Methodology &amp; Curve Analytics</h2>
+      </div>
+
+      <details class="faq-item" data-topic="methodology" open>
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q1</span>Why focus on CME SOFR (SR3) spreads instead of outright FX or individual stock picking? <span class="topic-pill">Methodology</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>Outright FX pairs and individual equities are heavily driven by unanchored macro flows, earnings shocks, and directional market beta. By contrast, CME Three-Month SOFR (<code>SR3</code>) calendar and butterfly spreads are tightly anchored by no-arbitrage forward interest rate math and Federal Reserve policy expectations.</p>
+          <p>Because intra-commodity <code>SR3</code> spreads require low CME initial margin (~$250&ndash;$600 per unit), 80%&ndash;85%+ of account equity can remain parked in short-term U.S. Treasury Bills&mdash;stacking a risk-free collateral yield (exempt from NY State and NYC local income taxes for New York residents) onto market-neutral curve capture.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="methodology">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q2</span>What is the difference between a 2-leg SR3 calendar spread and a 3-leg SR3 butterfly? <span class="topic-pill">Methodology</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>Using three consecutive quarterly <code>SR3</code> contracts (<em>P<sub>1</sub>, P<sub>2</sub>, P<sub>3</sub></em>, where each contract carries a fixed DV01 of <strong>$25.00 per basis point</strong> or <strong>$6.25 per 0.25 bps quarter-tick</strong>):</p>
+          <ul>
+            <li><strong>2-Leg Calendar Spread (<code>+1 Front / -1 Back</code>):</strong> Neutralizes parallel interest rate shifts (&Delta;L), but remains fully exposed to linear curve steepening or flattening shocks (&Delta;S).</li>
+            <li><strong>3-Leg Butterfly (<code>+1 Front / -2 Belly / +1 Back</code>):</strong> Weighting the middle leg &minus;2&times; cancels <strong>both</strong> parallel rate shifts (&Delta;L) and linear curve slope shocks (&Delta;S), isolating pure local belly curvature (&Delta;C).</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="methodology">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q3</span>How do you calculate the continuous-time Ornstein-Uhlenbeck (OU) Z-score and Half-Life (&tau;<sub>1/2</sub>)? <span class="topic-pill">Methodology</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>Over a rolling 60-trading-day window, we fit an exact discrete-time AR(1) regression (<em>y<sub>t</sub> = &alpha; + &beta;y<sub>t&minus;1</sub> + &epsilon;<sub>t</sub></em>) and map it via It&ocirc;&rsquo;s Lemma to the continuous-time process <em>dX<sub>t</sub> = &kappa;(&theta; &minus; X<sub>t</sub>)dt + &sigma;<sub>ou</sub>dW<sub>t</sub></em>:</p>
+          <div class="formula-box">
+            &kappa; = &minus;ln(&beta;) &nbsp;|&nbsp; &theta; = &alpha; / (1 &minus; &beta;) &nbsp;|&nbsp; &tau;<sub>1/2</sub> = ln(2) / &kappa; &nbsp;|&nbsp; &sigma;<sub>eq</sub> = &sigma;<sub>ou</sub> / &radic;(2&kappa;) &nbsp;|&nbsp; Z<sub>t</sub> = (S<sub>t</sub> &minus; &theta;) / &sigma;<sub>eq</sub>
+          </div>
+          <p>This yields the true asymptotic fair value (&theta;), stationary equilibrium width (&sigma;<sub>eq</sub>), expected decay half-life in trading days (&tau;<sub>1/2</sub>), and current stationary Z-score (Z<sub>t</sub>).</p>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="methodology">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q4</span>Why is Half-Life (&tau;<sub>1/2</sub>) more important than an extreme Z-score? <span class="topic-pill">Methodology</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>A spread can reach <em>Z<sub>t</sub> = &minus;2.40</em> on a lagging Bollinger Band simply because the Federal Reserve is repricing its multi-quarter policy path. If <strong>&tau;<sub>1/2</sub> &gt; 10 trading days</strong>, the spread is dominated by slow macro slope drift rather than stationary reversion, and our model marks it <strong>INACTIVE</strong>.</p>
+          <p>Because 3-leg butterflies strip out linear slope drift, they typically exhibit half-lives of <strong>5 to 7 trading days</strong>&mdash;reverting <strong>2.5x&ndash;3x faster</strong> than 2-leg calendar spreads (15&ndash;20+ days).</p>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="methodology">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q5</span>Which U.S. Treasury futures curve spreads are covered alongside SOFR (SR3)? <span class="topic-pill">Methodology</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>Alongside quarterly CME <code>SR3</code> calendars and butterflies, Sunday issues monitor DV01-weighted U.S. Treasury yield curve spreads constructed from CME 2-Year (<code>ZT</code>), 5-Year (<code>ZF</code>), 10-Year (<code>ZN</code>), and 30-Year (<code>ZB</code>) futures&mdash;specifically <strong>2s5s (<code>TUF</code>)</strong>, <strong>5s10s (<code>FYT</code>)</strong>, and <strong>10s30s (<code>NOB</code>)</strong> steepeners and flatteners calibrated with the exact same continuous-time OU engine.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- CATEGORY 2: RISK & RETURNS -->
+    <div class="cat-group" data-group="risk-returns">
+      <div class="cat-header">
+        <span class="cat-num">02</span>
+        <h2>Risk Management, Regime Gates &amp; Return Expectations</h2>
+      </div>
+
+      <details class="faq-item" data-topic="risk-returns">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q6</span>How much overnight FOMC gap risk does a 3-leg SR3 butterfly eliminate? <span class="topic-pill">Risk &amp; Returns</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>Under our 10,000-trial three-factor FOMC shock simulation (modeling Level, Slope, and Curvature shocks across consecutive quarterly <code>SR3</code> contracts), switching from a 2-leg calendar spread to a 3-leg butterfly reduces overnight <strong>95% Expected Shortfall (CVaR) by 69.7%</strong>&mdash;from <strong>&minus;$416.88</strong> down to <strong>&minus;$126.27</strong> per unit&mdash;because linear slope steepening/flattening shocks cancel identically to zero.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="risk-returns">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q7</span>How does the Monday&ndash;Friday Regime Matrix protect against event and funding shocks? <span class="topic-pill">Risk &amp; Returns</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>Every Sunday brief includes a pre-mapped Monday&ndash;Friday execution gate covering three recurring structural regimes:</p>
+          <ul>
+            <li><strong>Tier-1 Macro Windows (<code>TIER-1 EVENT</code> &amp; <code>PRE-TIER-1</code>):</strong> Flags FOMC decisions, CPI, Non-Farm Payrolls (NFP), and Core PCE prints plus a <strong>24-hour pre-event buffer</strong>. Directional 2-leg calendars are suppressed (<code>SUPPRESSED</code>), leaving only slope-neutral 3-leg butterflies eligible.</li>
+            <li><strong>CME IMM Quarterly Roll Windows (<code>IMM ROLL WK</code>):</strong> Flags the 5-day institutional roll window leading into the third Wednesday of March, June, September, and December. Calibration shifts cleanly onto the deferred <strong><code>Q2 / Q3 / Q4</code> strip</strong> so Z-scores never mix expiring and deferred pricing.</li>
+            <li><strong>Quarter-End &amp; Year-End SOFR Repo Turns (<code>REPO TURN</code>):</strong> Flags the final three business days of Q1&ndash;Q4 when dealer balance-sheet window dressing triggers overnight SOFR fixing spikes, lowering the butterfly Z-score gate (<code>|Z| &ge; 1.60</code>) to capture post-turn curvature normalization.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="risk-returns">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q8</span>How do transaction costs and commission hurdles factor into your signals? <span class="topic-pill">Risk &amp; Returns</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>At <strong>$6.25 per quarter-tick</strong> on <code>SR3</code>:</p>
+          <ul>
+            <li>A <strong>2-leg calendar spread</strong> requires trading 2 contracts (~$2.80 all-in retail round-trip fee = <strong>0.45 ticks</strong>).</li>
+            <li>A <strong>3-leg butterfly</strong> requires trading 4 contracts (<code>+1, -2, +1</code>, ~$5.60 all-in round-trip fee = <strong>0.90 ticks</strong>).</li>
+          </ul>
+          <p>Our surveillance gate enforces a <strong>3x fee-clearance rule</strong>: a setup is flagged active only if expected equilibrium reversion (|<em>S<sub>t</sub> &minus; &theta;</em>|) is at least <strong>2.0 ticks ($12.50)</strong> for 2-leg calendars and <strong>3.0 ticks ($18.75)</strong> for 3-leg butterflies, assuming passive limit-order execution on native CME Globex combo books (<code>BAG</code>).</p>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="risk-returns">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q9</span>What are realistic return expectations and variability for systematic SR3 spread trading? <span class="topic-pill">Risk &amp; Returns</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>While no active strategy guarantees returns, a disciplined retail trader on a <strong>$30,000 reference account</strong> (trading ~6 lots under a 20% margin cap with passive limit orders and U.S. Treasury Bill collateral) typically sees:</p>
+          <ul>
+            <li><strong>Quiet / Fed On-Hold Floor:</strong> <strong>~12% &ndash; 16% annually</strong> (~3.8%&ndash;4.4% T-Bill collateral yield + 6&ndash;8 net ticks/month).</li>
+            <li><strong>Multi-Year Baseline Average:</strong> <strong>~22% &ndash; 28% annually</strong> (centered around ~25%&ndash;26%, combining T-Bill collateral yield with ~14.5 net ticks/month).</li>
+            <li><strong>Active Policy-Transition Years (e.g., 2023, 2024, 2026):</strong> <strong>~25% &ndash; 40%+ annually</strong> when repeated Fed repricing waves expand curve dispersion.</li>
+          </ul>
+          <p>Returns vary year to year with Federal Reserve policy uncertainty, though with substantially lower drawdown dispersion than unleveraged stock picking.</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- CATEGORY 3: SUBSCRIPTIONS & OPERATING MODEL -->
+    <div class="cat-group" data-group="subscriptions">
+      <div class="cat-header">
+        <span class="cat-num">03</span>
+        <h2>Subscriptions, Operating Model &amp; Execution Infrastructure</h2>
+      </div>
+
+      <details class="faq-item" data-topic="subscriptions">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q10</span>What are the Curve Dynamics membership tiers and pricing? <span class="topic-pill">Subscriptions</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <table class="tier-table">
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Pricing</th>
+                <th>Key Deliverables</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Open Research (Community)</strong></td>
+                <td><strong>$0 / month</strong></td>
+                <td>Quantitative monographs (<code>SDM-QR-2026-12</code>), interactive HTML math derivation tutorials, monthly macro curve recaps, and open reference R/Python scripts.</td>
+              </tr>
+              <tr>
+                <td><strong>Curve Dynamics Pro</strong></td>
+                <td><strong>$49 / month</strong><br><span style="color:var(--gold-light); font-size:0.8rem;">($449 / yr &bull; save 24%)</span></td>
+                <td>Full Sunday 4:00 PM ET issue with CME <code>SR3</code> butterfly/calendar and <code>TUF/FYT/NOB</code> Z-score &amp; half-life tables, Monday&ndash;Friday macro/IMM/repo-turn gates, and dark-mode <code>quantmod</code> equilibrium charts.</td>
+              </tr>
+              <tr>
+                <td><strong>Quant Desk &amp; Family Office</strong></td>
+                <td><strong>$99 / month</strong><br><span style="color:var(--gold-light); font-size:0.8rem;">($899 / yr &bull; save 24%)</span></td>
+                <td>Everything in Pro plus machine-readable <strong>JSON &amp; CSV parameter feeds</strong> (&kappa;, &theta;, &sigma;<sub>eq</sub>, &tau;<sub>1/2</sub>, and boolean regime flags), extended Red/Green/Blue <code>SR3</code> pack coverage, and priority researcher Q&amp;A.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="subscriptions">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q11</span>How is SDM Analytics LLC structured, and how does it differ from other newsletters? <span class="topic-pill">Subscriptions</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p><strong>SDM Analytics LLC</strong> is an independent, New York-based quantitative rates research firm founded by Samir Sharma. Unlike agricultural seasonal services (MRCI, SeasonAlgo) or narrative macro Substacks, <em>Curve Dynamics</em> delivers continuous-time stochastic parameters (&kappa;, &theta;, &sigma;<sub>eq</sub>, &tau;<sub>1/2</sub>) backed by internal R and Python analytics used to manage the firm&rsquo;s own proprietary futures book.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="subscriptions">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q12</span>Does SDM Analytics manage client money, offer trade alerts, or provide personalized advice? <span class="topic-pill">Subscriptions</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p><strong>No.</strong> SDM Analytics LLC operates strictly as an impersonal quantitative financial research publisher under the U.S. Investment Advisers Act Publisher&rsquo;s Exclusion (15 U.S.C. &sect; 80b-2(a)(11)(D)) and CFTC Rule 4.14(a)(9). We do not take custody of client capital, execute trades on behalf of subscribers, or tailor advice to individual accounts.</p>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="subscriptions">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q13</span>Where does the EOD data come from, and which brokers support native CME SR3 combos? <span class="topic-pill">Subscriptions</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>Daily surveillance tables and <code>quantmod</code> charts are built from official EOD CME Group settlements (<code>SR3</code>, <code>ZT</code>, <code>ZF</code>, <code>ZN</code>, <code>ZB</code>) and Federal Reserve (<code>FRED</code> / NY Fed) spot SOFR and Treasury yield benchmarks.</p>
+          <p>Interactive Brokers (<code>IBKR Pro</code> via <code>TWS</code> SpreadTrader, <code>IB Gateway</code>, or <code>ib_async</code>), Tradovate, and NinjaTrader all support native CME Globex multi-leg spread books (<code>BAG</code> combos), ensuring atomic execution of all legs without partial-fill leg risk. <em>(Note: Charles Schwab&rsquo;s thinkorswim supports spread charting, but cannot route orders to Interactive Brokers.)</em></p>
+        </div>
+      </details>
+
+      <details class="faq-item" data-topic="subscriptions">
+        <summary class="faq-q">
+          <span class="q-left"><span class="q-tag">Q14</span>How do I subscribe or request a sample Quant Desk JSON/HTML issue? <span class="topic-pill">Subscriptions</span></span>
+          <span class="chev">+</span>
+        </summary>
+        <div class="faq-a">
+          <p>Visit <strong>samir-x-sharma.github.io/sdm-analytics</strong> or email <strong><a href="mailto:ssharma.sdm@gmail.com" style="color:var(--gold-light);">ssharma.sdm@gmail.com</a></strong> to initiate a <strong>Curve Dynamics Pro</strong> or <strong>Quant Desk &amp; Family Office</strong> subscription or request a sample Sunday package.</p>
+        </div>
+      </details>
+    </div>
+
+    <div id="noResults" class="no-results">
+      <p>No matching questions found for your current filter and search query.</p>
+      <button type="button" id="resetFiltersBtn" class="reset-btn">Reset Filters &amp; Show All Questions</button>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="disclaimer">
+      <strong>Regulatory &amp; Publisher&rsquo;s Exclusion Notice:</strong> SDM Analytics LLC operates strictly as an impersonal quantitative financial research publisher under the U.S. Investment Advisers Act Publisher&rsquo;s Exclusion (15 U.S.C. &sect; 80b-2(a)(11)(D)) and CFTC Rule 4.14(a)(9). All publications, Z-score tables, JSON/CSV feeds, and mathematical models in <em>Curve Dynamics</em> are provided for educational and informational purposes only and do not constitute personalized investment advice, commodity trading advice, or a solicitation to buy or sell any futures contract. Futures trading involves substantial risk of loss.
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 SDM Analytics LLC &bull; Samir Sharma, Founder &amp; Principal Researcher &bull; New York, NY</div>
+      <div>Document Reference: <code>SDM-FAQ-2026-16</code></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const filterBtns   = document.querySelectorAll('.filter-btn');
+  const catGroups    = document.querySelectorAll('.cat-group');
+  const faqItems     = document.querySelectorAll('.faq-item');
+  const searchBox    = document.getElementById('faqSearch');
+  const clearBtn     = document.getElementById('clearSearch');
+  const visibleCount = document.getElementById('visibleCount');
+  const noResults    = document.getElementById('noResults');
+  const expandAll    = document.getElementById('expandAllBtn');
+  const collapseAll  = document.getElementById('collapseAllBtn');
+  const resetBtn     = document.getElementById('resetFiltersBtn');
+
+  let activeTopic = 'all';
+
+  function applyFilters() {
+    const query = searchBox.value.trim().toLowerCase();
+    clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+    let totalShown = 0;
+
+    catGroups.forEach(group => {
+      let groupShown = 0;
+      group.querySelectorAll('.faq-item').forEach(item => {
+        const topic = item.getAttribute('data-topic');
+        const topicMatch = (activeTopic === 'all' || activeTopic === topic);
+        const textMatch  = (!query || item.textContent.toLowerCase().includes(query));
+
+        if (topicMatch && textMatch) {
+          item.style.display = 'block';
+          if (query.length > 0) item.setAttribute('open', '');
+          groupShown++;
+          totalShown++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      group.style.display = groupShown > 0 ? 'block' : 'none';
+    });
+
+    visibleCount.textContent = totalShown;
+    noResults.style.display = totalShown === 0 ? 'block' : 'none';
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeTopic = btn.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+
+  searchBox.addEventListener('input', applyFilters);
+
+  clearBtn.addEventListener('click', () => {
+    searchBox.value = '';
+    applyFilters();
+    searchBox.focus();
+  });
+
+  expandAll.addEventListener('click', () => {
+    faqItems.forEach(item => {
+      if (item.style.display !== 'none') item.setAttribute('open', '');
+    });
+  });
+
+  collapseAll.addEventListener('click', () => {
+    faqItems.forEach(item => item.removeAttribute('open'));
+  });
+
+  resetBtn.addEventListener('click', () => {
+    searchBox.value = '';
+    activeTopic = 'all';
+    filterBtns.forEach(b => b.classList.remove('active'));
+    document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+    applyFilters();
+  });
+</script>
+
+</body>
+</html>
